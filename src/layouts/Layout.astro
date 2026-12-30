@@ -1,0 +1,65 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Set to false for pages with no address of their own, such as the 404. */
+  canonical?: boolean;
+}
+
+const { title, description, canonical = true } = Astro.props;
+
+// Both URLs come from `site` in astro.config.mjs, which ends with a slash.
+const url = canonical ? new URL(Astro.url.pathname.slice(1), Astro.site) : undefined;
+const image = new URL("icon.png", Astro.site);
+const isDocs = Astro.url.pathname === "/docs/";
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  {url && <link rel="canonical" href={url}>}
+  <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Miuracode">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  {url && <meta property="og:url" content={url}>}
+  <meta property="og:image" content={image}>
+  <meta property="og:image:alt" content="Miuracode icon">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={image}>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap site-head">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="32" height="32">Miuracode</a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="/docs/" aria-current={isDocs ? "page" : undefined}>Docs</a></li>
+        <li><a href="https://github.com/oscarprdev/miuracode-landing/releases">Releases</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <slot />
+
+  <footer class="wrap site-foot">
+    <p>Miuracode for macOS</p>
+    <ul>
+      <li><a href="https://github.com/oscarprdev/miuracode-landing/releases">All releases</a></li>
+      <li><a href="https://github.com/oscarprdev/miuracode-landing/issues">Report a problem</a></li>
+    </ul>
+  </footer>
+</body>
+</html>

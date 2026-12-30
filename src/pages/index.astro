@@ -1,0 +1,69 @@
+---
+import HeroWindow from "../components/HeroWindow.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Miuracode: coding agents on your Mac"
+  description="A small Mac app to work with coding agents on your projects, using your Claude Code, Codex or Cursor subscription."
+>
+  <main id="main" tabindex="-1">
+    <div class="wrap hero">
+      <h1>Your coding agents, in one small Mac app<span class="cursor" aria-hidden="true"></span></h1>
+      <p class="lede">Work with agents on your own projects, using the subscription you already have: Claude Code, Codex or Cursor.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/oscarprdev/miuracode-landing/releases/latest/download/Miuracode.dmg">Download for macOS</a>
+        <span>macOS, Apple Silicon and Intel</span>
+      </div>
+      <p class="note">Not notarized by Apple, so macOS blocks it the first time. <a href="/docs/#install">How to open it</a></p>
+    </div>
+
+    <HeroWindow />
+
+    <section class="wrap section" aria-labelledby="work">
+      <h2 id="work">From a prompt to a merged branch</h2>
+      <div class="feature">
+        <div>
+          <h3>Threads per project, and git worktrees</h3>
+          <p>Each project keeps its own threads. When a task needs its own branch, make a worktree: a separate folder with its own threads, so agents don't switch branches under each other.</p>
+          <p>Two threads can sit side by side.</p>
+        </div>
+        <pre class="sample">lantern-api            main
+  Rate limit by plan
+  Flaky login test
+  csv-export           csv-export
+    Export invoices</pre>
+      </div>
+      <div class="feature">
+        <div>
+          <h3>Review, commit and merge without leaving</h3>
+          <p>Read the diff beside the chat: the whole branch, or only what is uncommitted. Commit and push from above the message box.</p>
+          <p>Open a pull request, answer its review comments, follow its checks and merge it, on GitHub or GitLab.</p>
+        </div>
+        <pre class="sample">Commit
+Push
+Create pull request
+Fix checks
+Address comments
+Merge</pre>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="also">
+      <h2 id="also">Also in the window</h2>
+      <dl class="more">
+        <div><dt>Messages in parallel</dt><dd>While an agent works, your next message waits its turn, or runs now as a second agent in the same folder.</dd></div>
+        <div><dt>Automations</dt><dd>Prompts that run on a schedule, alone or one after another. They run while the app is open.</dd></div>
+        <div><dt>Bots</dt><dd>Saved agents you talk to, which can start threads, set up automations and more, with the permissions you give them in each project.</dd></div>
+        <div><dt>Terminal and files</dt><dd>A terminal per folder, a file viewer and editor, and search across files, text and threads.</dd></div>
+        <div><dt>Permission levels</dt><dd>Choose per thread what the agent may do, from <a href="/docs/#permissions">read only to full access</a>.</dd></div>
+        <div><dt>Themes</dt><dd>Eight palettes, each in dark and light, and your own fonts for the interface, code and terminal.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap section" aria-labelledby="next">
+      <h2 id="next">Get started</h2>
+      <p><a href="/docs/">Read the docs</a> for setup, permissions and shortcuts. Something broken? <a href="https://github.com/oscarprdev/miuracode-landing/issues">Report a problem</a>.</p>
+    </section>
+  </main>
+</Layout>
