@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docs | Miuracode</title>
+  <meta name="description" content="Install Miuracode, connect Claude Code, Codex or Cursor, and learn threads, worktrees, permissions, automations and bots.">
+  <link rel="canonical" href="https://oscarprdev.github.io/miuracode-landing/docs/">
+  <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Miuracode">
+  <meta property="og:title" content="Docs | Miuracode">
+  <meta property="og:description" content="Install Miuracode, connect Claude Code, Codex or Cursor, and learn threads, worktrees, permissions, automations and bots.">
+  <meta property="og:url" content="https://oscarprdev.github.io/miuracode-landing/docs/">
+  <meta property="og:image" content="https://oscarprdev.github.io/miuracode-landing/icon.png">
+  <meta property="og:image:alt" content="Miuracode icon">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Docs | Miuracode">
+  <meta name="twitter:description" content="Install Miuracode, connect Claude Code, Codex or Cursor, and learn threads, worktrees, permissions, automations and bots.">
+  <meta name="twitter:image" content="https://oscarprdev.github.io/miuracode-landing/icon.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap site-head">
+    <a class="brand" href="../index.html"><img src="../icon.svg" alt="" width="32" height="32">Miuracode</a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="../docs/index.html" aria-current="page">Docs</a></li>
+        <li><a href="https://github.com/oscarprdev/miuracode-landing/releases">Releases</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="wrap docs">
+    <nav class="docs-nav" aria-label="Docs sections">
+      <ul>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#provider">Connect a provider</a></li>
+          <li><a href="#first-thread">Your first thread</a></li>
+          <li><a href="#worktrees">Worktrees</a></li>
+          <li><a href="#permissions">Permissions</a></li>
+          <li><a href="#changes">Changes and pull requests</a></li>
+          <li><a href="#automations">Automations</a></li>
+          <li><a href="#bots">Bots</a></li>
+          <li><a href="#shortcuts">Shortcuts</a></li>
+          <li><a href="#updates">Updates</a></li>
+          <li><a href="#privacy">Privacy and data</a></li>
+          <li><a href="#cursor">Under Cursor</a></li>
+      </ul>
+    </nav>
+    <main id="main" class="doc" tabindex="-1">
+      <h1>Docs</h1>
+      <p>How to set up Miuracode and what it lets agents do.</p>
+      <section id="install" aria-labelledby="install-title">
+        <h2 id="install-title">Install</h2>
+        <p>You need macOS 11 or later, on Apple Silicon or Intel.</p>
+        <p>The app is not notarized by Apple, so macOS blocks it the first time you open it.</p>
+        <ol>
+          <li><a href="https://github.com/oscarprdev/miuracode-landing/releases/latest/download/Miuracode.dmg">Download the disk image</a>.</li>
+          <li>Open it and drag Miuracode to Applications.</li>
+          <li>Open the app once. macOS refuses.</li>
+          <li>Go to System Settings &gt; Privacy &amp; Security and choose <strong>Open Anyway</strong>.</li>
+        </ol>
+        <p>Keep it in Applications: run from the disk image, it can't update itself.</p>
+        <p>You also need:</p>
+        <ul>
+          <li>At least one of these command line tools, installed and signed in: <code>claude</code> (Claude Code), <code>codex</code> (Codex) or <code>cursor-agent</code> (Cursor).</li>
+          <li><code>git</code>, for branches, worktrees and changes.</li>
+        </ul>
+      </section>
+      <section id="provider" aria-labelledby="provider-title">
+        <h2 id="provider-title">Connect a provider</h2>
+        <p>Open <strong>Settings &gt; AI providers &gt; Providers</strong>. Each provider has a card: <strong>Connect</strong> signs you in, or says what to run to install its tool or sign in.</p>
+        <ul>
+          <li><strong>Claude Code</strong>: the <code>claude</code> tool and a Claude subscription.</li>
+          <li><strong>OpenAI</strong>: the <code>codex</code> tool and a ChatGPT plan or an API key.</li>
+          <li><strong>Cursor</strong>: the <code>cursor-agent</code> tool and a Cursor plan, or <code>CURSOR_API_KEY</code>. The Grok Build CLI, which can be installed under the same name, is not supported.</li>
+        </ul>
+        <p>What you use counts against your own plan or API key.</p>
+      </section>
+      <section id="first-thread" aria-labelledby="first-thread-title">
+        <h2 id="first-thread-title">Your first thread</h2>
+        <ol>
+          <li>Press <kbd>⌘O</kbd>, or the <strong>+</strong> beside Projects, and pick a folder. It works best as a git repository; without one, branches, worktrees and changes are off.</li>
+          <li>Press <kbd>⌘N</kbd> for a new thread.</li>
+          <li>Pick the model, effort and permission next to the message box.</li>
+          <li>Write what you want and press Enter. Shift+Enter adds a line.</li>
+        </ol>
+        <p>In a message, <code>/</code> lists skills and commands, <code>@</code> adds a connected MCP server (Claude Code and Codex), and <strong>+</strong> uploads files. Select code in a file or a diff to add it to a thread.</p>
+        <p>While the agent works, a new message is queued. You can run it in parallel instead, as a second agent in the same folder, or send it now, which stops the current turn.</p>
+      </section>
+      <section id="worktrees" aria-labelledby="worktrees-title">
+        <h2 id="worktrees-title">Worktrees</h2>
+        <p>A folder has one checked-out branch, and all its threads work on it. Switching branch changes it for all of them.</p>
+        <p>To work on another branch at the same time, open the project's menu and choose <strong>New worktree</strong>. The name you type becomes the branch, and the worktree starts with its first thread. <strong>Copy .env files</strong>, on by default, brings your untracked <code>.env</code> files along. A worktree is a folder of its own, kept in your home folder, outside the project.</p>
+        <h3>After a merge</h3>
+        <p>When a branch has been merged, the app offers <strong>New thread</strong> on the default branch. By default, pressing it also <strong>deletes the other threads</strong> of the merged folder and removes a merged worktree when no work would be lost. Threads of automations and bots are treated differently and can be kept. To turn this off, go to <strong>Settings &gt; Feature flags</strong>: <em>Delete merged threads</em> and <em>Remove merged worktree</em>.</p>
+      </section>
+      <section id="permissions" aria-labelledby="permissions-title">
+        <h2 id="permissions-title">Permissions</h2>
+        <p>Each thread has a permission level, chosen next to the message box. New threads start on <strong>Edit</strong> unless you last picked another. There are no approval prompts while an agent works: the level decides what it may do.</p>
+        <table>
+          <thead><tr><th scope="col">Level</th><th scope="col">What the agent may do</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Read only</th><td>Read and plan; the agent makes no changes. See the exceptions below.</td></tr>
+            <tr><th scope="row">Edit</th><td><strong>Claude Code</strong>: edit files; shell commands are refused.<br><strong>Codex</strong>: edit and run commands inside its sandbox, which writes to the thread's folder (not <code>.git</code>) and temporary folders, with no network.<br><strong>Cursor</strong>: edit files; commands, MCP and web fetches are denied.</td></tr>
+            <tr><th scope="row">Edit + safe shell</th><td>Claude Code only. Edit, plus <code>rg</code>, <code>fd</code>, <code>bat</code>, <code>eza</code>, <code>git status</code>, <code>git diff</code> and <code>git log</code>.</td></tr>
+            <tr><th scope="row">Full access</th><td><strong>Runs commands without asking</strong>, with no sandbox. Use it only where you trust the agent and the repository. The app asks you to confirm the first time.</td></tr>
+          </tbody>
+        </table>
+        <p>Some buttons send the agent a request that needs more access, such as fixing conflicts or failed checks. They raise that thread's level to what the job needs.</p>
+        <p>With Codex, in a repository you marked as trusted there, its configured MCP servers run outside the sandbox, and so do its hooks once you trusted them too. Cursor has <a href="#cursor">its own limits</a>.</p>
+      </section>
+      <section id="changes" aria-labelledby="changes-title">
+        <h2 id="changes-title">Changes and pull requests</h2>
+        <p>The <strong>Changes</strong> panel shows the diff of the whole branch, or only what is uncommitted.</p>
+        <p>Above the message box, the app offers the branch's next step: commit, pull, push, create a pull request, fix failed checks, address comments, update or merge.</p>
+        <ul>
+          <li><strong>Commit</strong> there acts at once: it takes every change in the folder, and uses the first line of your last prompt as the message.</li>
+          <li>Pull is fast-forward only.</li>
+        </ul>
+        <h3>Pull requests and merge requests</h3>
+        <p>Connect in <strong>Settings &gt; Connectors &gt; Git</strong>. GitHub and GitLab are supported; GitLab can be gitlab.com or your company's server (https). Without a connection, public GitHub repositories can still be read.</p>
+        <p>You can connect with an access token, with the sign-in of <code>gh</code> or <code>glab</code>, and in some builds through the browser.</p>
+        <p>From the app you can create a pull request (with reviewers, assignees, labels or as a draft), edit it, reply to and resolve review threads, read its commits, rerun or stop pipelines, and merge it.</p>
+      </section>
+      <section id="automations" aria-labelledby="automations-title">
+        <h2 id="automations-title">Automations</h2>
+        <p>An automation is a prompt that runs on a schedule, in one or more projects, with its own model, effort and permission.</p>
+        <p><strong>Automations only run while the app is open.</strong> A run that is more than 5 minutes late is recorded as missed. A run is skipped while the previous one there is still busy.</p>
+        <ul>
+          <li>A new automation is a <strong>draft</strong> and is not scheduled. Mark it as ready to schedule it. <strong>Run now</strong> works on drafts too.</li>
+          <li>It runs on the folder's current branch, or on a new branch in its own worktree.</li>
+          <li>Link up to 10 more to run one after another. A failure or Stop ends the chain.</li>
+          <li>Finished runs are listed in History, each with its answer and the files it edited.</li>
+        </ul>
+      </section>
+      <section id="bots" aria-labelledby="bots-title">
+        <h2 id="bots-title">Bots</h2>
+        <p>A bot is a saved agent you talk to that can act in the app: create automations, work in threads on other branches, open and merge pull requests.</p>
+        <ul>
+          <li>You choose what each bot may do, <strong>project by project</strong>: its permission level and each ability.</li>
+          <li>Deleting anything is only requested: you confirm each one.</li>
+          <li>Some abilities go beyond the permission level. <em>Fix conflicts</em> starts an agent with Full access, and <em>Run custom actions</em> runs your commands without a sandbox.</li>
+          <li>The <strong>orchestrator</strong> makes bots and hands them your messages. A low-cost model picks who takes each one, which uses some of your plan.</li>
+          <li>Bots run on Claude Code or Codex, not Cursor.</li>
+        </ul>
+      </section>
+      <section id="shortcuts" aria-labelledby="shortcuts-title">
+        <h2 id="shortcuts-title">Shortcuts</h2>
+        <p>These are the defaults. Change them in <strong>Settings &gt; Shortcuts</strong>.</p>
+        <table>
+          <thead><tr><th scope="col">Action</th><th scope="col">Keys</th></tr></thead>
+          <tbody>
+<tr><th scope="row">Search</th><td><kbd>⌘P</kbd></td></tr>
+<tr><th scope="row">Settings</th><td><kbd>⌘,</kbd></td></tr>
+<tr><th scope="row">Open project</th><td><kbd>⌘O</kbd></td></tr>
+<tr><th scope="row">New thread</th><td><kbd>⌘N</kbd></td></tr>
+<tr><th scope="row">Toggle sidebar</th><td><kbd>⌘B</kbd></td></tr>
+<tr><th scope="row">Toggle side panel</th><td><kbd>⌥⌘B</kbd></td></tr>
+<tr><th scope="row">Toggle terminal</th><td><kbd>⌘J</kbd></td></tr>
+<tr><th scope="row">Toggle changes</th><td><kbd>⇧⌘G</kbd></td></tr>
+<tr><th scope="row">Toggle files</th><td><kbd>⇧⌘E</kbd></td></tr>
+<tr><th scope="row">Go back</th><td><kbd>⌃-</kbd></td></tr>
+<tr><th scope="row">Go forward</th><td><kbd>⌃⇧-</kbd></td></tr>
+<tr><th scope="row">Open automations</th><td><kbd>⇧⌘A</kbd></td></tr>
+          </tbody>
+        </table>
+        <p>Go back and Go forward work while the Files tab is showing.</p>
+      </section>
+      <section id="updates" aria-labelledby="updates-title">
+        <h2 id="updates-title">Updates</h2>
+        <p>The app looks for a new version at launch and every 4 hours. When there is one, a round blue button appears at the foot of the sidebar, beside your profile.</p>
+        <p>Press it: the download happens while you go on working, and the app restarts once nothing is at work.</p>
+      </section>
+      <section id="privacy" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Privacy and data</h2>
+        <ul>
+          <li>The app uses the sign-in of each provider's tool. It does not read or store it.</li>
+          <li>Your prompts, and what the agent reads to answer them, are sent to the provider by its tool.</li>
+          <li>GitHub and GitLab tokens you paste, or get through the browser, are kept in the macOS Keychain. A token from <code>gh</code> or <code>glab</code> is not saved.</li>
+          <li>Projects and chats are kept on your Mac.</li>
+        </ul>
+      </section>
+      <section id="cursor" aria-labelledby="cursor-title">
+        <h2 id="cursor-title">Under Cursor</h2>
+        <p>Cursor takes its permission rules from a config the app writes for each level, but no flag stops these:</p>
+        <ul>
+          <li>The repository's hooks (<code>.cursor/hooks.json</code>, <code>.claude/settings.json</code>, <code>.claude/settings.local.json</code>) run commands at every level, <strong>Read only included</strong>.</li>
+          <li>A <code>Write(...)</code> allow rule in its <code>.claude/settings.json</code> lets <strong>Edit</strong> write outside the folder. Read only holds against it.</li>
+        </ul>
+        <p>Open repositories you don't trust with another provider.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="wrap site-foot">
+    <p>Miuracode for macOS</p>
+    <ul>
+      <li><a href="https://github.com/oscarprdev/miuracode-landing/releases">All releases</a></li>
+      <li><a href="https://github.com/oscarprdev/miuracode-landing/issues">Report a problem</a></li>
+    </ul>
+  </footer>
+</body>
+</html>
