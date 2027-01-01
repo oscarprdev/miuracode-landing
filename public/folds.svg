@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+    <defs>
+      <!-- Each lit plane is a polygon filled by an ellipse of light laid along its crease. -->
+      <radialGradient id="l1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(20 184) rotate(23.2) scale(470 190)">
+        <stop offset="0" stop-color="#8a70cc" stop-opacity=".62"/><stop offset=".18" stop-color="#6f51b8" stop-opacity=".46"/><stop offset=".4" stop-color="#4c3392" stop-opacity=".26"/><stop offset=".68" stop-color="#2c1a62" stop-opacity=".14"/><stop offset="1" stop-color="#1a0f3d" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="l2" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(352 343) rotate(-15.5) scale(440 96)">
+        <stop offset="0" stop-color="#b79fee" stop-opacity=".95"/><stop offset=".16" stop-color="#8a66d8" stop-opacity=".8"/><stop offset=".4" stop-color="#5a36ad" stop-opacity=".5"/><stop offset=".7" stop-color="#321a70" stop-opacity=".2"/><stop offset="1" stop-color="#1a0f3d" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="r1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(1500 52) rotate(-36.5) scale(620 330)">
+        <stop offset="0" stop-color="#b8a2ee" stop-opacity=".92"/><stop offset=".2" stop-color="#8d72cc" stop-opacity=".72"/><stop offset=".45" stop-color="#5a3f9e" stop-opacity=".42"/><stop offset=".72" stop-color="#2f1d66" stop-opacity=".16"/><stop offset="1" stop-color="#1a0f3d" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="r2" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(1240 304) rotate(27.7) scale(470 150)">
+        <stop offset="0" stop-color="#a889f2" stop-opacity=".95"/><stop offset=".16" stop-color="#7a4ddb" stop-opacity=".8"/><stop offset=".42" stop-color="#4c28a3" stop-opacity=".5"/><stop offset=".72" stop-color="#2a1466" stop-opacity=".2"/><stop offset="1" stop-color="#1a0f3d" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="c1" gradientUnits="userSpaceOnUse" x1="0" y1="175" x2="376" y2="336"><stop offset="0" stop-color="#c3b0f5" stop-opacity=".9"/><stop offset="1" stop-color="#7a5cc9" stop-opacity=".5"/></linearGradient>
+      <linearGradient id="c2" gradientUnits="userSpaceOnUse" x1="376" y1="336" x2="0" y2="440"><stop offset="0" stop-color="#e2d8ff"/><stop offset=".5" stop-color="#9d7bea" stop-opacity=".8"/><stop offset="1" stop-color="#5a36ad" stop-opacity=".2"/></linearGradient>
+      <linearGradient id="c3" gradientUnits="userSpaceOnUse" x1="1189" y1="280" x2="1600" y2="-18"><stop offset="0" stop-color="#c3b0f5" stop-opacity=".7"/><stop offset=".6" stop-color="#e2d8ff"/><stop offset="1" stop-color="#c3b0f5" stop-opacity=".6"/></linearGradient>
+      <linearGradient id="c4" gradientUnits="userSpaceOnUse" x1="1189" y1="280" x2="1600" y2="496"><stop offset="0" stop-color="#e2d8ff"/><stop offset=".45" stop-color="#9d7bea" stop-opacity=".85"/><stop offset="1" stop-color="#5a36ad" stop-opacity=".2"/></linearGradient>
+      <linearGradient id="c5" gradientUnits="userSpaceOnUse" x1="376" y1="336" x2="620" y2="214"><stop offset="0" stop-color="#8d72cc" stop-opacity=".45"/><stop offset="1" stop-color="#8d72cc" stop-opacity="0"/></linearGradient>
+      <linearGradient id="c6" gradientUnits="userSpaceOnUse" x1="1189" y1="280" x2="1600" y2="234"><stop offset="0" stop-color="#9d7bea" stop-opacity=".7"/><stop offset="1" stop-color="#5a36ad" stop-opacity=".25"/></linearGradient>
+    </defs>
+    <polygon points="0,175 376,336 900,74 900,-1 0,-1" fill="url(#l1)"/>
+    <polygon points="0,175 376,336 0,440" fill="url(#l2)"/>
+    <polygon points="1189,280 1577,-1 700,-1 860,350" fill="url(#r1)"/>
+    <polygon points="1189,280 1600,234 1600,496" fill="url(#r2)"/>
+    <path fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke" d="M0 175 376 336" stroke="url(#c1)"/>
+    <path fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke" d="M376 336 0 440" stroke="url(#c2)"/>
+    <path fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke" d="M376 336 620 214" stroke="url(#c5)"/>
+    <path fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke" d="M1189 280 1577 -1" stroke="url(#c3)"/>
+    <path fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke" d="M1189 280 1600 496" stroke="url(#c4)"/>
+    <path fill="none" stroke-width="1.25" vector-effect="non-scaling-stroke" d="M1189 280 1600 234" stroke="url(#c6)"/>
+  </svg>
