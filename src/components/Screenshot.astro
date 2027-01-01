@@ -1,0 +1,28 @@
+---
+import { Picture } from "astro:assets";
+
+interface Props {
+  alt: string;
+  /** How wide the image is drawn, which is wider than its box where it is cropped. */
+  sizes: string;
+  priority?: boolean;
+}
+
+const { alt, sizes, priority = false } = Astro.props;
+
+const src = "https://pub-60ec2eb7f1634f12a490642bf138b344.r2.dev/miura/landing-hero-image.webp";
+const widths = [640, 960, 1280, 1600, 1920, 2400, 2880, 3400, 3834];
+---
+
+<Picture
+  src={src}
+  width={3834}
+  height={2102}
+  widths={widths}
+  sizes={sizes}
+  formats={["avif"]}
+  fallbackFormat="webp"
+  quality="high"
+  priority={priority}
+  alt={alt}
+/>
