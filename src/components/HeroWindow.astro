@@ -1,146 +1,18 @@
-<!-- WINDOW DRAWING START: swap this whole figure for a real screenshot (an img with the same alt text). -->
-<figure class="wrap shot">
-  <p class="sr-only">Drawing of the Miuracode window. On the left, a sidebar with projects, their threads and a worktree. In the middle, a chat where an agent changed a rate limiter, with a Commit button above the message box. On the right, the diff of the changed files.</p>
-  <div class="win" aria-hidden="true">
-    <div class="win-side">
-      <div class="lights"><i></i><i></i><i></i></div>
-      <div class="row">Bots</div>
-      <div class="row">Automations</div>
-      <div class="row label">Projects</div>
-      <div class="row"><span class="folder"></span>lantern-api <em>main</em></div>
-      <div class="row child on">Rate limit by plan <span class="state tick">&#10003;</span></div>
-      <div class="row child">Flaky login test <span class="state spin"></span></div>
-      <div class="row child">&#8964; &#9095; csv-export</div>
-      <div class="row grand">Export invoices</div>
-      <div class="row"><span class="folder"></span>paperweight <em>main</em></div>
-      <div class="row child">Dark mode pass</div>
-      <div class="row"><span class="folder"></span>tidepool <em>v2</em></div>
-      <div class="win-foot"><i></i>Sam</div>
+---
+import Screenshot from "./Screenshot.astro";
+
+// Below 640px the image is scaled up to show only the chat column (see .frame img).
+const sizes = "(max-width: 640px) calc(263vw - 105px), (max-width: 1240px) calc(100vw - 40px), 1200px";
+---
+
+<div class="stage">
+  <figure class="wrap shot">
+    <div class="frame">
+      <Screenshot
+        alt="Miuracode window: a sidebar listing projects, their threads and git worktrees; a chat where an agent reports the changes it made, with a Commit button above the message box; and a panel showing the diff of the changed files."
+        sizes={sizes}
+        priority
+      />
     </div>
-    <div class="win-chat">
-      <div class="win-title">Rate limit by plan</div>
-      <div class="win-log">
-        <p class="bubble">Limit requests by the user's plan, not a fixed 100.</p>
-        <p class="muted">Read 4 files and ran a command &#8250;</p>
-        <p>The limit now comes from the plan and is counted per user. I added a test for the free plan.</p>
-        <div class="card">
-          <div><span>src/limit.ts</span><span><span class="plus">+2</span> <span class="minus">&#8722;1</span></span></div>
-          <div><span>test/limit.test.ts</span><span><span class="plus">+1</span> <span class="minus">&#8722;0</span></span></div>
-        </div>
-      </div>
-      <div class="island"><b>Commit</b><small>2 files</small></div>
-      <div class="composer"><span>+</span><span class="ask">Ask for a change</span><span class="pick">Sonnet</span><span class="pick">High</span><span class="pick">Edit</span><span class="send">&#8593;</span></div>
-    </div>
-    <div class="win-panel">
-      <div class="tabs"><span class="on">Changes</span><span>Files</span><span>Terminal</span></div>
-      <div class="diff">
-        <div class="file"><span>src/limit.ts</span><span><span class="plus">+2</span> <span class="minus">&#8722;1</span></span></div>
-        <pre><span>  export function limit(req) &#123;</span><span class="d">-   const max = 100;</span><span class="a">+   const max = plan(req).max;</span><span class="a">+   const key = req.userId;</span><span>    return bucket(key, max);</span><span>  &#125;</span></pre>
-        <div class="file"><span>test/limit.test.ts</span><span class="plus">+1</span></div>
-        <pre><span>  test("free plan", () =&gt; &#123;</span><span class="a">+   expect(hit(101)).toBe(429);</span><span>  &#125;);</span></pre>
-      </div>
-    </div>
-  </div>
-</figure>
-<!-- WINDOW DRAWING END -->
-
-<style>
-  /* ---------- Window drawing (hero). Replace the figure and these rules with a screenshot. ---------- */
-  .shot { margin-block: 0; container-type: inline-size; }
-  .win {
-    display: grid;
-    grid-template-columns: 220px minmax(0, 1fr) 330px;
-    height: 520px;
-    overflow: hidden;
-    background: var(--bg);
-    border: 1px solid var(--border-strong);
-    border-radius: 14px;
-    box-shadow: 0 24px 60px -20px var(--shadow);
-    font-size: 0.75rem;
-    line-height: 1.5;
-    cursor: default;
-    user-select: none;
-  }
-  .win-side {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    margin: 6px 0 6px 6px;
-    padding: 10px 8px 8px;
-    background: var(--bg-sidebar);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    white-space: nowrap;
-    overflow: hidden;
-  }
-  .lights { display: flex; gap: 7px; padding: 1px 6px 14px; }
-  .lights i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
-  .lights i:nth-child(2) { background: #febc2e; }
-  .lights i:nth-child(3) { background: #28c840; }
-  .row { display: flex; align-items: center; gap: 7px; min-height: 27px; padding: 0 8px; border-radius: 7px; }
-  .row em { font-style: normal; font-size: 0.6875rem; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; }
-  .row.label { color: var(--text-2); margin-top: 4px; }
-  .row.child { padding-left: 28px; }
-  .row.grand { padding-left: 52px; }
-  .row.on { background: var(--selected); }
-  .row .state { margin-left: auto; flex: none; }
-  .folder { flex: none; width: 13px; height: 10px; border: 1.4px solid var(--text-2); border-radius: 2px; }
-  .spin { width: 10px; height: 10px; border: 1.5px solid var(--border-strong); border-top-color: var(--text); border-radius: 50%; }
-  .tick { color: var(--done); }
-  .win-foot { margin-top: auto; display: flex; align-items: center; gap: 8px; padding: 4px 6px; color: var(--text-2); }
-  .win-foot i { width: 20px; height: 20px; border-radius: 50%; background: var(--border-strong); }
-
-  .win-chat { display: flex; flex-direction: column; min-width: 0; padding: 0 18px 12px; }
-  .win-title { padding: 14px 0 10px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .win-log { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; overflow: hidden; }
-  .win-log p { margin: 0; }
-  .bubble { align-self: flex-end; max-width: 85%; padding: 8px 12px; background: var(--bg-raised); border-radius: 12px; }
-  .muted { color: var(--text-2); }
-  .card { padding: 8px 10px; background: var(--bg-sidebar); border-radius: 10px; }
-  .card div { display: flex; justify-content: space-between; gap: 10px; min-width: 0; }
-  .card div span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .plus { color: var(--add-ln); }
-  .minus { color: var(--del-ln); }
-  .island {
-    align-self: center;
-    margin: 12px 0 8px;
-    padding: 6px 22px;
-    text-align: center;
-    background: var(--bg-pop);
-    border: 1px solid var(--border-strong);
-    border-radius: 12px;
-    box-shadow: 0 6px 18px -8px var(--shadow);
-  }
-  .island b { display: block; font-weight: 600; }
-  .island small { font-size: 0.6875rem; color: var(--text-2); }
-  .composer { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 12px; border: 1px solid var(--border-strong); border-radius: 14px; white-space: nowrap; }
-  .composer .ask { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-3); }
-  .composer .pick { color: var(--text-2); }
-  .send { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; }
-
-  .win-panel { display: flex; flex-direction: column; gap: 8px; margin: 6px 6px 6px 0; min-width: 0; }
-  .tabs { display: flex; gap: 2px; align-self: flex-start; padding: 3px; background: var(--bg-raised); border-radius: 999px; }
-  .tabs span { padding: 3px 11px; border-radius: 999px; color: var(--text-2); }
-  .tabs span.on { background: var(--selected); color: var(--text); }
-  .diff { flex: 1; min-height: 0; padding: 8px 0; background: var(--bg-sidebar); border-radius: 10px; overflow: hidden; }
-  .diff .file { display: flex; justify-content: space-between; padding: 4px 10px 6px; }
-  .diff pre { margin: 0 0 8px; font: 0.6875rem/1.75 var(--mono); }
-  .diff pre span { display: block; padding: 0 10px; white-space: pre; overflow: hidden; }
-  .diff .a { background: var(--add-bg); color: var(--add-ln); }
-  .diff .d { background: var(--del-bg); color: var(--del-ln); }
-
-  @container (max-width: 900px) {
-    .win { grid-template-columns: 200px minmax(0, 1fr); }
-    .win-panel { display: none; }
-  }
-  @container (max-width: 560px) {
-    .win { grid-template-columns: minmax(0, 1fr); height: 440px; }
-    .win-side { display: none; }
-    .win-chat { padding-inline: 12px; }
-    .composer .pick { display: none; }
-  }
-  @media (forced-colors: active) {
-    .row.on, .bubble, .card { border: 1px solid CanvasText; }
-  }
-  /* ---------- End of window drawing ---------- */
-</style>
+  </figure>
+</div>

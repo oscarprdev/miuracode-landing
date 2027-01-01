@@ -2,7 +2,7 @@
 
 A small macOS app to work with coding agents on your projects, using the subscription you already have: Claude Code, Codex or Cursor.
 
-- [Download for macOS](https://github.com/oscarprdev/miuracode-landing/releases/latest/download/Miuracode.dmg) (Apple Silicon and Intel, macOS 11 or later)
+- [Download for macOS](https://github.com/oscarprdev/miuracode-landing/releases/latest/download/Miuracode.dmg) (Apple Silicon, macOS 11 or later)
 - [Website and docs](https://miuracode.com/)
 - [All releases](https://github.com/oscarprdev/miuracode-landing/releases)
 - [Report a problem](https://github.com/oscarprdev/miuracode-landing/issues)

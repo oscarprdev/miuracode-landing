@@ -1,51 +1,48 @@
 ---
+import AppleIcon from "../components/AppleIcon.astro";
 import HeroWindow from "../components/HeroWindow.astro";
+import Screenshot from "../components/Screenshot.astro";
 import Layout from "../layouts/Layout.astro";
+
+// The crops draw the whole screenshot much wider than their box (see .crop img).
+const threadsSizes = "(max-width: 460px) calc(616vw - 247px), (max-width: 760px) 2589px, (max-width: 1240px) calc(163vw - 104px), 1917px";
+const changesSizes = "(max-width: 640px) calc(446vw - 178px), (max-width: 760px) calc(222vw - 89px), (max-width: 1240px) calc(163vw - 104px), 1917px";
 ---
 
 <Layout
   title="Miuracode: coding agents on your Mac"
   description="A small Mac app to work with coding agents on your projects, using your Claude Code, Codex or Cursor subscription."
+  theme="dark"
+  closingBackdrop
 >
   <main id="main" tabindex="-1">
     <div class="wrap hero">
-      <h1>Your coding agents, in one small Mac app<span class="cursor" aria-hidden="true"></span></h1>
-      <p class="lede">Work with agents on your own projects, using the subscription you already have: Claude Code, Codex or Cursor.</p>
+      <img class="bull" src="/mark.svg" alt="" width="104" height="88">
+      <h1 class="wordmark">Miura<b>code</b></h1>
+      <p class="tagline">Put your agents to work.</p>
+      <p class="lede">Run Claude Code, Codex and Cursor in one small Mac app,<br> on the subscription you already have.</p>
       <div class="actions">
-        <a class="button" href="https://github.com/oscarprdev/miuracode-landing/releases/latest/download/Miuracode.dmg">Download for macOS</a>
-        <span>macOS, Apple Silicon and Intel</span>
+        <a class="button" href="https://github.com/oscarprdev/miuracode-landing/releases/latest/download/Miuracode.dmg"><AppleIcon />Download for macOS</a>
+        <a class="button quiet" href="/docs/">Read the docs</a>
       </div>
-      <p class="note">Not notarized by Apple, so macOS blocks it the first time. <a href="/docs/#install">How to open it</a></p>
+      <p class="note">Apple Silicon, macOS 11 or later. Not notarized, so macOS blocks the first launch. <a href="/docs/#install">How to open it</a></p>
     </div>
 
     <HeroWindow />
 
-    <section class="wrap section" aria-labelledby="work">
+    <section id="features" class="wrap section" aria-labelledby="work">
       <h2 id="work">From a prompt to a merged branch</h2>
-      <div class="feature">
+      <div class="features">
         <div>
-          <h3>Threads per project, and git worktrees</h3>
+          <div class="crop threads"><Screenshot alt="" sizes={threadsSizes} /></div>
+          <h3>Work on several branches at once</h3>
           <p>Each project keeps its own threads. When a task needs its own branch, make a worktree: a separate folder with its own threads, so agents don't switch branches under each other.</p>
-          <p>Two threads can sit side by side.</p>
         </div>
-        <pre class="sample">lantern-api            main
-  Rate limit by plan
-  Flaky login test
-  csv-export           csv-export
-    Export invoices</pre>
-      </div>
-      <div class="feature">
         <div>
+          <div class="crop changes"><Screenshot alt="" sizes={changesSizes} /></div>
           <h3>Review, commit and merge without leaving</h3>
-          <p>Read the diff beside the chat: the whole branch, or only what is uncommitted. Commit and push from above the message box.</p>
-          <p>Open a pull request, answer its review comments, follow its checks and merge it, on GitHub or GitLab.</p>
+          <p>Read the diff beside the chat: the whole branch, or only what is uncommitted. Then commit, push, open a pull request and merge it, on GitHub or GitLab.</p>
         </div>
-        <pre class="sample">Commit
-Push
-Create pull request
-Fix checks
-Address comments
-Merge</pre>
       </div>
     </section>
 
@@ -61,9 +58,12 @@ Merge</pre>
       </dl>
     </section>
 
-    <section class="wrap section" aria-labelledby="next">
+    <section class="wrap close" aria-labelledby="next">
       <h2 id="next">Get started</h2>
       <p><a href="/docs/">Read the docs</a> for setup, permissions and shortcuts. Something broken? <a href="https://github.com/oscarprdev/miuracode-landing/issues">Report a problem</a>.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/oscarprdev/miuracode-landing/releases/latest/download/Miuracode.dmg">Download for macOS</a>
+      </div>
     </section>
   </main>
 </Layout>

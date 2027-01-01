@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 126 1480 1248" fill="none" stroke-linejoin="round">
+<defs>
+<linearGradient id="oreja-izq" x1="350" y1="614" x2="400" y2="779" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2c1a7c"/><stop offset="0.5" stop-color="#4c35ae"/><stop offset="1" stop-color="#5f46c4"/></linearGradient>
+<linearGradient id="oreja-der" x1="1150" y1="614" x2="1100" y2="779" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1f125a"/><stop offset="0.5" stop-color="#33207f"/><stop offset="1" stop-color="#452cac"/></linearGradient>
+<linearGradient id="mejilla-izq" x1="430" y1="624" x2="690" y2="999" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5a45b0"/><stop offset="0.5" stop-color="#8672cd"/><stop offset="1" stop-color="#5a45a6"/></linearGradient>
+<linearGradient id="mejilla-der" x1="1070" y1="624" x2="810" y2="999" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2a1a6c"/><stop offset="0.5" stop-color="#38248a"/><stop offset="1" stop-color="#22145f"/></linearGradient>
+<linearGradient id="mandibula-izq" x1="640" y1="919" x2="620" y2="1239" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a394de"/><stop offset="0.5" stop-color="#c2b5ee"/><stop offset="1" stop-color="#d5cbf7"/></linearGradient>
+<linearGradient id="mandibula-der" x1="860" y1="919" x2="880" y2="1239" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3a2492"/><stop offset="0.5" stop-color="#4d30b8"/><stop offset="1" stop-color="#5f38dc"/></linearGradient>
+<linearGradient id="cuerno-izq" x1="130" y1="309" x2="600" y2="529" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ebe5fd"/><stop offset="0.5" stop-color="#dfd8f9"/><stop offset="1" stop-color="#d6caf7"/></linearGradient>
+<linearGradient id="cuerno-der" x1="1370" y1="309" x2="900" y2="529" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ab91f3"/><stop offset="0.5" stop-color="#c4aff7"/><stop offset="1" stop-color="#d3c6f6"/></linearGradient>
+<linearGradient id="pliegue-izq" x1="190" y1="429" x2="150" y2="604" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e2dbfb"/><stop offset="0.5" stop-color="#d6ccf7"/><stop offset="1" stop-color="#cabdf4"/></linearGradient>
+<linearGradient id="pliegue-der" x1="1310" y1="429" x2="1350" y2="604" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ab90f3"/><stop offset="0.5" stop-color="#9a7cf0"/><stop offset="1" stop-color="#8a66ee"/></linearGradient>
+<linearGradient id="cara-izq" x1="550" y1="509" x2="730" y2="959" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d9d0f7"/><stop offset="0.5" stop-color="#e0d9fa"/><stop offset="1" stop-color="#ebe6fd"/></linearGradient>
+<linearGradient id="cara-der" x1="950" y1="509" x2="770" y2="959" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#634cb8"/><stop offset="0.5" stop-color="#7d66d2"/><stop offset="1" stop-color="#6c50c8"/></linearGradient>
+</defs>
+<path id="oreja-izq-f" d="M205 618 L420 618 L447 822Z" fill="url(#oreja-izq)" stroke="url(#oreja-izq)" stroke-width="2"/>
+<path id="oreja-der-f" d="M1295 618 L1080 618 L1053 822Z" fill="url(#oreja-der)" stroke="url(#oreja-der)" stroke-width="2"/>
+<path id="mejilla-izq-f" d="M420 618 L442 618 L750 1029 L457 845 L447 822Z" fill="url(#mejilla-izq)" stroke="url(#mejilla-izq)" stroke-width="2"/>
+<path id="mejilla-der-f" d="M1080 618 L1058 618 L750 1029 L1043 845 L1053 822Z" fill="url(#mejilla-der)" stroke="url(#mejilla-der)" stroke-width="2"/>
+<path id="mandibula-izq-f" d="M457 845 L750 1029 L750 1366 L597 1164Z" fill="url(#mandibula-izq)" stroke="url(#mandibula-izq)" stroke-width="2"/>
+<path id="mandibula-der-f" d="M1043 845 L750 1029 L750 1366 L903 1164Z" fill="url(#mandibula-der)" stroke="url(#mandibula-der)" stroke-width="2"/>
+<path id="cuerno-izq-f" d="M302 134 L17 446 L198 618 L442 618 L750 442 L379 457 L224 415Z" fill="url(#cuerno-izq)" stroke="url(#cuerno-izq)" stroke-width="2"/>
+<path id="cuerno-der-f" d="M1198 134 L1483 446 L1302 618 L1058 618 L750 442 L1121 457 L1276 415Z" fill="url(#cuerno-der)" stroke="url(#cuerno-der)" stroke-width="2"/>
+<path id="pliegue-izq-f" d="M205 429 L17 446 L198 618 L420 618Z" fill="url(#pliegue-izq)" stroke="url(#pliegue-izq)" stroke-width="2"/>
+<path id="pliegue-der-f" d="M1295 429 L1483 446 L1302 618 L1080 618Z" fill="url(#pliegue-der)" stroke="url(#pliegue-der)" stroke-width="2"/>
+<path id="cara-izq-f" d="M750 442 L442 618 L750 1029Z" fill="url(#cara-izq)" stroke="url(#cara-izq)" stroke-width="2"/>
+<path id="cara-der-f" d="M750 442 L1058 618 L750 1029Z" fill="url(#cara-der)" stroke="url(#cara-der)" stroke-width="2"/>
+<path d="M750 442 L442 618 L750 1029" stroke="#fff" stroke-opacity=".6" stroke-width="4"/>
+<path d="M750 442 L1058 618 L750 1029" stroke="#fff" stroke-opacity=".6" stroke-width="4"/>
+<path d="M750 442 L754 1029 L750 1366 L746 1029Z" fill="#f8f5ff" stroke="#f8f5ff" stroke-width="2"/>
+<path d="M302 134 L17 446 L198 618 L447 822 L597 1164 L750 1366 L903 1164 L1053 822 L1302 618 L1483 446 L1198 134 L1276 415 L1121 457 L750 442 L379 457 L224 415Z" stroke="#efe9ff" stroke-opacity=".35" stroke-width="3"/>
+</svg>

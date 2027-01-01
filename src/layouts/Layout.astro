@@ -1,4 +1,6 @@
 ---
+import { Font } from "astro:assets";
+import AppleIcon from "../components/AppleIcon.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -6,9 +8,13 @@ interface Props {
   description: string;
   /** Set to false for pages with no address of their own, such as the 404. */
   canonical?: boolean;
+  /** "dark" forces the dark theme. Without it the page follows the system. */
+  theme?: "dark";
+  /** Mirrors the backdrop behind the end of the page. */
+  closingBackdrop?: boolean;
 }
 
-const { title, description, canonical = true } = Astro.props;
+const { title, description, canonical = true, theme, closingBackdrop = false } = Astro.props;
 
 // Both URLs come from `site` in astro.config.mjs, which ends with a slash.
 const url = canonical ? new URL(Astro.url.pathname.slice(1), Astro.site) : undefined;
@@ -17,15 +23,21 @@ const isDocs = Astro.url.pathname === "/docs/";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme={theme}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content={description}>
   {url && <link rel="canonical" href={url}>}
-  <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  {theme === "dark" ? (
+    <meta name="theme-color" content="#06040d">
+  ) : (
+    <>
+      <meta name="theme-color" content="#06040d" media="(prefers-color-scheme: dark)">
+      <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    </>
+  )}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icon.png">
   <meta property="og:type" content="website">
@@ -39,27 +51,40 @@ const isDocs = Astro.url.pathname === "/docs/";
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={description}>
   <meta name="twitter:image" content={image}>
+  <Font cssVariable="--font-instrument" preload />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap site-head">
-    <a class="brand" href="/"><img src="/icon.svg" alt="" width="32" height="32">Miuracode</a>
-    <nav aria-label="Site">
+  <div class:list={["page", { "page-dark": theme === "dark", "page-closing": closingBackdrop }]}>
+    <header class="wrap site-head">
+      <a class="brand" href="/">
+        <picture>
+          {/* The bare mark is too pale for a light page, so it keeps its tile there. */}
+          {theme !== "dark" && <source srcset="/icon.svg" media="(prefers-color-scheme: light)" width="30" height="30">}
+          <img src="/mark.svg" alt="" width="30" height="25">
+        </picture>
+        <span>Miura<b>code</b></span>
+      </a>
+      <nav aria-label="Site">
+        <a href="/#features">Features</a>
+        <a href="/docs/" aria-current={isDocs ? "page" : undefined}>Docs</a>
+        <a href="https://github.com/oscarprdev/miuracode-landing/releases">Releases</a>
+      </nav>
+      <a class="button quiet" href="https://github.com/oscarprdev/miuracode-landing/releases/latest/download/Miuracode.dmg">
+        <AppleIcon />Download
+      </a>
+    </header>
+
+    <slot />
+
+    <footer class="wrap site-foot">
+      <p>Miuracode for macOS</p>
       <ul>
-        <li><a href="/docs/" aria-current={isDocs ? "page" : undefined}>Docs</a></li>
-        <li><a href="https://github.com/oscarprdev/miuracode-landing/releases">Releases</a></li>
+        <li><a href="/docs/">Docs</a></li>
+        <li><a href="https://github.com/oscarprdev/miuracode-landing/releases">All releases</a></li>
+        <li><a href="https://github.com/oscarprdev/miuracode-landing/issues">Report a problem</a></li>
       </ul>
-    </nav>
-  </header>
-
-  <slot />
-
-  <footer class="wrap site-foot">
-    <p>Miuracode for macOS</p>
-    <ul>
-      <li><a href="https://github.com/oscarprdev/miuracode-landing/releases">All releases</a></li>
-      <li><a href="https://github.com/oscarprdev/miuracode-landing/issues">Report a problem</a></li>
-    </ul>
-  </footer>
+    </footer>
+  </div>
 </body>
 </html>
